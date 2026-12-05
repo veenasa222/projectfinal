@@ -1,0 +1,4 @@
+Unusual-combination detector (Isolation Forest, trained on the dataset)
+- flagged in the training data itself : 1.0%  (set by contamination = 1 %)
+- typical rows changed by +/-10 % flagged: 2.0%
+- absurd combinations flagged         : 3 of 3

@@ -1,0 +1,4 @@
+change_up_to,same_crop_overall,apple,banana,blackgram,chickpea,coconut,coffee,cotton,grapes,jute,kidneybeans,lentil,maize,mango,mothbeans,mungbean,muskmelon,orange,papaya,pigeonpeas,pomegranate,rice,watermelon
++/-2 %,0.9948,1.0,1.0,0.957,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99,0.98,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.957,1.0
++/-5 %,0.9882,1.0,1.0,0.92,1.0,1.0,1.0,0.992,1.0,0.97,1.0,0.948,0.955,1.0,0.997,1.0,1.0,1.0,1.0,1.0,1.0,0.957,1.0
++/-10 %,0.9641,1.0,0.995,0.82,1.0,0.995,0.997,0.895,1.0,0.85,1.0,0.875,0.97,0.988,0.992,0.988,0.982,0.997,0.988,0.992,1.0,0.885,1.0

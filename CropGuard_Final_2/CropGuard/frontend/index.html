@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CropGuard helps food companies compare candidate lands using soil nutrients, crop requirements and climate guidance.">
+  <meta name="theme-color" content="#426b4d">
+  <title>CropGuard — Is this land right for your crop?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="rules.js" defer></script>
+  <script src="translations.js" defer></script>
+  <script src="names.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="CropGuard home">
+        <span class="brand-mark" aria-hidden="true">♧</span>
+        <span><strong>AgriTrust</strong><small data-i18n="tagline">Telangana land check</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#/lands" data-i18n="navLands">Lands</a>
+        <a href="#/ranking" data-i18n="navRanking">Ranking</a>
+        <a href="#/climate" data-i18n="navClimate">Climate</a>
+        <a href="#/guide" data-i18n="navGuide">How to use</a>
+      </nav>
+      <div class="header-actions">
+        <label class="sr-only" for="language" data-i18n="language">Language</label>
+        <select id="crop-select" class="compact-select crop-select" aria-label="Crop"></select>
+        <select id="language" class="compact-select" aria-label="Language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button id="backend-button" class="status-pill pending" type="button" data-action="settings">
+          <span aria-hidden="true">●</span><span data-i18n="connecting">Connecting…</span>
+        </button>
+        <label class="sr-only" for="company" data-i18n="company">Company</label>
+        <select id="company" class="company-select" aria-label="Company"></select>
+      </div>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="demo-banner hidden" role="status">
+    <div><strong data-i18n="demoTitle">Demo mode — no ML model is running.</strong> <span data-i18n="demoText">Sample data and rule-based estimates are shown. Changes are not saved.</span></div>
+  </div>
+
+  <main id="main" class="page-shell">
+    <section class="hero view" data-view="lands">
+      <div>
+        <p id="company-name" class="eyebrow">…</p>
+        <h1><span data-i18n="heroBefore">Which of your lands can grow</span> <em id="hero-crop">…</em>?</h1>
+        <p class="hero-copy" data-i18n="heroCopy">Each land's soil test (N, P, K, pH) is compared with what the crop needs. You get a clear verdict, fertiliser fixes for borderline land, and a climate warning for the district.</p>
+      </div>
+      <div class="crop-card">
+        <p class="crop-card-title" data-i18n="rawCrop">Raw material crop</p>
+        <div id="crop-buttons" class="crop-buttons"></div>
+        <label class="sr-only" for="other-crop" data-i18n="otherCrop">Other crop</label>
+        <select id="other-crop" class="other-crop"><option value="" data-i18n="otherCrop">Other crop…</option></select>
+      </div>
+    </section>
+
+    <section id="summary" data-view="lands" class="summary-grid view" aria-label="Land summary"></section>
+
+    <section id="lands" data-view="lands" class="content-section view">
+      <div class="section-heading action-heading">
+        <div><h2 data-i18n="candidateLands">Your candidate lands</h2><p id="lands-subtitle" class="section-subtitle"></p></div>
+        <button class="button primary" type="button" data-action="add-plot"><span aria-hidden="true">＋</span> <span data-i18n="addLand">Add new land</span></button>
+      </div>
+      <div id="lands-status" class="loading-text" role="status"></div>
+      <div id="plot-grid" class="plot-grid"></div>
+    </section>
+
+    <section id="ranking" data-view="ranking" class="content-section view">
+      <div class="section-heading"><h2 id="ranking-title" data-i18n="bestLands">Best lands</h2><p class="section-subtitle" data-i18n="rankingCopy">Ranked by verdict, then score — where to start production first.</p></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th data-i18n="land">Land</th><th data-i18n="district">District</th><th data-i18n="acres">Acres</th><th data-i18n="score">Score</th><th data-i18n="verdict">Verdict</th></tr></thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="climate" data-view="climate" class="content-section view">
+      <div class="section-heading"><h2 data-i18n="climateZones">Telangana climate zones</h2><p id="zones-subtitle" class="section-subtitle"></p></div>
+      <div id="zone-grid" class="zone-grid"></div>
+    </section>
+
+    <section id="guide" data-view="guide" class="content-section guide-section view">
+      <div class="section-heading"><h2 data-i18n="guideTitle">How to use CropGuard</h2><p class="section-subtitle" data-i18n="guideCopy">A quick guide to every section and control.</p></div>
+      <div class="guide-grid">
+        <article><span>1</span><h3 data-i18n="guide1Title">Choose company and crop</h3><p data-i18n="guide1Text">Use the company selector at the top, then choose the raw-material crop. The dashboard updates every land for that crop.</p></article>
+        <article><span>2</span><h3 data-i18n="guide2Title">Read the summary</h3><p data-i18n="guide2Text">The five cards count suitable, fixable, unsuitable and incomplete lands, plus the acres you can use now.</p></article>
+        <article><span>3</span><h3 data-i18n="guide3Title">Add and analyse lands</h3><p data-i18n="guide3Text">Add a land with its district and soil test. Open “Analyse & view details” for nutrient ranges, fertiliser suggestions, samples and history.</p></article>
+        <article><span>4</span><h3 data-i18n="guide4Title">Use the ranking</h3><p data-i18n="guide4Text">The ranking orders lands by verdict and score. Select any row to open its full analysis.</p></article>
+        <article><span>5</span><h3 data-i18n="guide5Title">Climate is optional</h3><p data-i18n="guide5Text">District climate averages are used automatically. If you know the actual temperature, rainfall and humidity, turn off district defaults and enter them with a soil sample.</p></article>
+        <article><span>6</span><h3 data-i18n="guide6Title">Add samples over time</h3><p data-i18n="guide6Text">Use “Add sample” inside a land. Multiple dated samples create the soil trend and keep your analysis history meaningful.</p></article>
+        <article><span>7</span><h3 data-i18n="guide8Title">Language and backend</h3><p data-i18n="guide8Text">Choose English, Telugu or Hindi at the top. Use the connection button to set your FastAPI address and switch from demo to live data.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">CropGuard · Soil decides the verdict, climate advises · Fertiliser suggestions are guidance, not prescriptions.</footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" data-action="close-drawer"></div>
+  <aside id="plot-drawer" class="plot-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-header"><div><h2 id="drawer-title" data-i18n="loading">Loading…</h2><p id="drawer-subtitle" class="muted small"></p></div><button class="icon-button" type="button" data-action="close-drawer" aria-label="Close">×</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </aside>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><h2 id="modal-title"></h2><button class="icon-button" type="button" data-action="close-modal" aria-label="Close">×</button></div>
+      <div id="modal-body"></div>
+    </section>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
